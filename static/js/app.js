@@ -17,7 +17,7 @@ const skeletonContainer = document.getElementById('skeleton-container');
 const emptyState = document.getElementById('empty-state');
 const resultsCount = document.getElementById('results-count');
 const sectionTitle = document.getElementById('section-title');
-const sortSelect = document.getElementById('sort-select');
+const btnSort = document.getElementById('btn-sort');
 const btnResetFilters = document.getElementById('btn-reset-filters');
 
 // Stats elements
@@ -84,9 +84,15 @@ function setupEventListeners() {
         applyFilters();
     });
 
-    // Sort selector change
-    sortSelect.addEventListener('change', (e) => {
-        currentSort = e.target.value;
+    // Sort toggle click
+    btnSort.addEventListener('click', () => {
+        if (currentSort === 'newest') {
+            currentSort = 'oldest';
+            btnSort.textContent = 'Oldest';
+        } else {
+            currentSort = 'newest';
+            btnSort.textContent = 'Newest';
+        }
         applyFilters();
     });
 

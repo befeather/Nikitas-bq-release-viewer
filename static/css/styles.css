@@ -537,15 +537,41 @@ body {
     color: var(--text-secondary);
 }
 
-.sort-selector select {
+.sort-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sort-label {
+    color: var(--text-secondary);
+}
+
+.btn-sort-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: rgba(0, 0, 0, 0.25);
     border: 1px solid var(--border-color);
     color: var(--text-primary);
-    padding: 0.25rem 0.5rem;
+    padding: 0.35rem 0.75rem;
     border-radius: var(--radius-sm);
     font-family: 'Inter', sans-serif;
-    outline: none;
+    font-size: 0.85rem;
+    font-weight: 500;
     cursor: pointer;
+    transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    outline: none;
+    width: 5.2rem;
+}
+
+.btn-sort-toggle:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-hover);
+}
+
+.btn-sort-toggle:active {
+    transform: scale(0.97);
 }
 
 .updates-grid {
